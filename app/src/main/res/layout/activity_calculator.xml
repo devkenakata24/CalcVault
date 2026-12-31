@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/display"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.2"
+        android:gravity="bottom|end"
+        android:padding="16dp"
+        android:text="0"
+        android:textColor="#FFFFFF"
+        android:textSize="48sp"
+        android:maxLines="2"
+        android:ellipsize="start" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnClear" style="@style/CalculatorButtonOperator" android:layout_weight="1" android:text="C" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSign" style="@style/CalculatorButtonOperator" android:layout_weight="1" android:text="±" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPercent" style="@style/CalculatorButtonOperator" android:layout_weight="1" android:text="%" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnDivide" style="@style/CalculatorButtonOperator" android:layout_weight="1" android:text="÷" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn7" style="@style/CalculatorButton" android:layout_weight="1" android:text="7" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn8" style="@style/CalculatorButton" android:layout_weight="1" android:text="8" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn9" style="@style/CalculatorButton" android:layout_weight="1" android:text="9" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnMultiply" style="@style/CalculatorButtonOperator" android:layout_weight="1" android:text="×" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn4" style="@style/CalculatorButton" android:layout_weight="1" android:text="4" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn5" style="@style/CalculatorButton" android:layout_weight="1" android:text="5" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn6" style="@style/CalculatorButton" android:layout_weight="1" android:text="6" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnMinus" style="@style/CalculatorButtonOperator" android:layout_weight="1" android:text="−" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn1" style="@style/CalculatorButton" android:layout_weight="1" android:text="1" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn2" style="@style/CalculatorButton" android:layout_weight="1" android:text="2" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn3" style="@style/CalculatorButton" android:layout_weight="1" android:text="3" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPlus" style="@style/CalculatorButtonOperator" android:layout_weight="1" android:text="+" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn0" style="@style/CalculatorButton" android:layout_weight="2" android:text="0" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnDot" style="@style/CalculatorButton" android:layout_weight="1" android:text="." />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnEqual" style="@style/CalculatorButtonEqual" android:layout_weight="1" android:text="=" />
+    </LinearLayout>
+
+</LinearLayout>
