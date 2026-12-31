@@ -102,49 +102,31 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun toggleHide(app: AppInfo) {
-        val pm = packageManager
-        try {
-            if (app.isHidden) {
-                val intent = pm.getLaunchIntentForPackage(app.packageName)
-                if (intent != null) {
-                    val component = intent.component
-                    if (component != null) {
-                        pm.setComponentEnabledSetting(
-                            component,
-                            PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-                            PackageManager.DONT_KILL_APP
-                        )
-                    }
+        if (app.isHidden) {
+            MaterialAlertDialogBuilder(this)
+                .setTitle("Remove saved entry?")
+                .setMessage(
+                    "CalcVault only saved this app in its own list; it did not remove the " +
+                            "app from your phone's launcher. Remove this saved entry?"
+                )
+                .setPositiveButton("Remove") { _, _ ->
+                    prefs.removeHiddenPackage(app.packageName)
+                    Toast.makeText(this, "Removed from CalcVault list", Toast.LENGTH_SHORT).show()
+                    loadApps()
                 }
-                prefs.removeHiddenPackage(app.packageName)
-                Toast.makeText(this, "${app.appName} unhidden", Toast.LENGTH_SHORT).show()
-            } else {
-                MaterialAlertDialogBuilder(this)
-                    .setTitle("Hide ${app.appName}?")
-                    .setMessage("The app icon will be removed from the launcher. You can still open it from Hidden Apps with PIN/Biometric.")
-                    .setPositiveButton("Hide") { _, _ ->
-                        val intent = pm.getLaunchIntentForPackage(app.packageName)
-                        if (intent != null) {
-                            val component = intent.component
-                            if (component != null) {
-                                pm.setComponentEnabledSetting(
-                                    component,
-                                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-                                    PackageManager.DONT_KILL_APP
-                                )
-                            }
-                        }
-                        prefs.addHiddenPackage(app.packageName)
-                        Toast.makeText(this, "${app.appName} hidden", Toast.LENGTH_SHORT).show()
-                        loadApps()
-                    }
-                    .setNegativeButton("Cancel", null)
-                    .show()
-                return
-            }
-            loadApps()
-        } catch (e: Exception) {
-            Toast.makeText(this, "Failed: ${e.message}", Toast.LENGTH_LONG).show()
+                .setNegativeButton("Cancel", null)
+                .show()
+            return
         }
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle("App hiding is not supported")
+            .setMessage(
+                "Android does not allow an ordinary third-party app to disable another " +
+                        "app's launcher activity. No change has been made. CalcVault cannot " +
+                        "remove this icon while you keep your current launcher."
+            )
+            .setPositiveButton("OK", null)
+            .show()
     }
 }
