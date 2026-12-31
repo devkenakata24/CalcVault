@@ -2,7 +2,6 @@ package com.example.apphider
 
 import android.content.Intent
 import android.os.Bundle
-import android.provider.Settings
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
@@ -91,27 +90,8 @@ class SettingsActivity : AppCompatActivity() {
         }
         layout.addView(changePinBtn)
 
-        // Accessibility
-        val accessibilityBtn = MaterialButton(this).apply {
-            text = "Enable Accessibility Service"
-            setOnClickListener {
-                try {
-                    startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-                    Toast.makeText(
-                        this@SettingsActivity,
-                        "Find 'App Hider' and turn it ON",
-                        Toast.LENGTH_LONG
-                    ).show()
-                } catch (e: Exception) {
-                    Toast.makeText(this@SettingsActivity, "Cannot open settings", Toast.LENGTH_SHORT).show()
-                }
-            }
-            setPadding(0, 24, 0, 0)
-        }
-        layout.addView(accessibilityBtn)
-
         val infoText = TextView(this).apply {
-            text = "\n• Secret Code দিয়ে Calculator থেকে আসল অ্যাপে ঢুকবেন\n• Accessibility Service চালু রাখলে হাইডিং আরও ভালো হয়"
+            text = "\n• Secret Code দিয়ে Calculator থেকে আসল অ্যাপে ঢুকবেন"
             setPadding(0, 32, 0, 0)
         }
         layout.addView(infoText)
