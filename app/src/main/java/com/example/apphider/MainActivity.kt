@@ -4,7 +4,6 @@ import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.provider.Settings
 import android.text.Editable
 import android.text.TextWatcher
 import android.widget.Toast
@@ -53,23 +52,6 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnSetPin.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
-        }
-
-        // Prompt for Accessibility once
-        if (!prefs.isAccessibilityPromptShown()) {
-            MaterialAlertDialogBuilder(this)
-                .setTitle("Stronger Hiding")
-                .setMessage("For better hiding (especially Recent Apps), enable the Accessibility Service.")
-                .setPositiveButton("Open Settings") { _, _ ->
-                    try {
-                        startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-                    } catch (_: Exception) {}
-                    prefs.setAccessibilityPromptShown(true)
-                }
-                .setNegativeButton("Later") { _, _ ->
-                    prefs.setAccessibilityPromptShown(true)
-                }
-                .show()
         }
     }
 
