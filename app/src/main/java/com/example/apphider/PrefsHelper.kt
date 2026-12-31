@@ -66,14 +66,6 @@ class PrefsHelper(context: Context) {
         prefs.edit().putBoolean("biometric_enabled", enabled).apply()
     }
 
-    fun isAccessibilityPromptShown(): Boolean {
-        return prefs.getBoolean("accessibility_prompt_shown", false)
-    }
-
-    fun setAccessibilityPromptShown(shown: Boolean) {
-        prefs.edit().putBoolean("accessibility_prompt_shown", shown).apply()
-    }
-
     fun isFirstSetupDone(): Boolean {
         return prefs.getBoolean("first_setup_done", false)
     }

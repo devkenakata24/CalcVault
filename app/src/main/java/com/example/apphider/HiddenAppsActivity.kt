@@ -1,7 +1,6 @@
 package com.example.apphider
 
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -25,7 +24,6 @@ class HiddenAppsActivity : AppCompatActivity() {
         binding.toolbar.setNavigationOnClickListener { finish() }
 
         adapter = AppAdapter(emptyList()) { app ->
-            // হাইডেন অ্যাপ থেকে লঞ্চ করা
             launchApp(app.packageName)
         }
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
@@ -64,35 +62,20 @@ class HiddenAppsActivity : AppCompatActivity() {
 
     private fun launchApp(packageName: String) {
         try {
-            // Component enable করে লঞ্চ করা
-            val pm = packageManager
-            val intent = pm.getLaunchIntentForPackage(packageName)
-            if (intent != null) {
-                val component = intent.component
-                if (component != null) {
-                    pm.setComponentEnabledSetting(
-                        component,
-                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-                        PackageManager.DONT_KILL_APP
-                    )
-                }
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                startActivity(intent)
-
-                // আবার disable করে দিলাম যাতে লঞ্চারে না দেখায়
-                // (কিছু ডিভাইসে কাজ নাও করতে পারে)
-                component?.let {
-                    pm.setComponentEnabledSetting(
-                        it,
-                        PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-                        PackageManager.DONT_KILL_APP
-                    )
-                }
-            } else {
-                Toast.makeText(this, "Cannot launch this app", Toast.LENGTH_SHORT).show()
+            val intent = packageManager.getLaunchIntentForPackage(packageName)
+            if (intent == null) {
+                Toast.makeText(
+                    this,
+                    "This app has no available launch activity.",
+                    Toast.LENGTH_SHORT
+                ).show()
+                return
             }
+
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            startActivity(intent)
         } catch (e: Exception) {
-            Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Unable to open app: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
 }
