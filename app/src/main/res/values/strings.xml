@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">App Hider (No Ads)</string>
+    <string name="app_name">CalcVault</string>
     <string name="calculator_name">Calculator</string>
     <string name="hide">Hide</string>
     <string name="unhide">Unhide</string>
     <string name="hidden_apps">App hiding status</string>
     <string name="app_hiding_status">App hiding status</string>
+    <string name="vault_launcher_title">Vault Launcher</string>
+    <string name="vault_launcher_description">This is CalcVault’s private launcher screen. The list below shows installed apps for reference; an entry here is not a cloned copy.</string>
+    <string name="cloning_status">Cloning status</string>
     <string name="feature_unavailable">Unavailable</string>
     <string name="app_hiding_unavailable_description">%1$s: app hiding is not available</string>
-    <string name="hidden_apps_unavailable_message">True app hiding is not available in this build. The app list only shows apps installed in Android; CalcVault does not create a private copy or remove an app from your launcher. No app has been changed.\n\nDual Apps also requires a supported, OS-managed separate profile. That capability has not been provisioned or verified on this device.</string>
+    <string name="hidden_apps_unavailable_message">App cloning and true app hiding are not available in this build. The app list only shows apps installed in Android; CalcVault does not create a private copy or remove an app from your launcher. No app has been changed.\n\nA separate app instance requires a supported Android-managed profile or a verified virtualization implementation. Neither is currently available or verified on this device.</string>
     <string name="set_pin">Set PIN</string>
     <string name="enter_pin">Enter PIN</string>
     <string name="confirm_pin">Confirm PIN</string>
@@ -16,7 +19,7 @@
     <string name="pin_set_success">PIN set successfully</string>
     <string name="no_hidden_apps">No hidden apps</string>
     <string name="search_apps">Search apps…</string>
-    <string name="biometric_prompt_title">Unlock App Hider</string>
+    <string name="biometric_prompt_title">Unlock CalcVault</string>
     <string name="biometric_prompt_subtitle">Use fingerprint or face unlock</string>
     <string name="settings">Settings</string>
     <string name="disguise_mode">Disguise Mode</string>
