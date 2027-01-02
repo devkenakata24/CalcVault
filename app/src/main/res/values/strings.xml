@@ -4,7 +4,7 @@
     <string name="calculator_name">Calculator</string>
     <string name="hide">Hide</string>
     <string name="unhide">Unhide</string>
-    <string name="hidden_apps">Hidden Apps</string>
+    <string name="hidden_apps">App hiding status</string>
     <string name="app_hiding_status">App hiding status</string>
     <string name="feature_unavailable">Unavailable</string>
     <string name="app_hiding_unavailable_description">%1$s: app hiding is not available</string>
