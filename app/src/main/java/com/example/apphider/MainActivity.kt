@@ -6,11 +6,9 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.apphider.databinding.ActivityMainBinding
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class MainActivity : AppCompatActivity() {
 
@@ -26,7 +24,6 @@ class MainActivity : AppCompatActivity() {
 
         prefs = PrefsHelper(this)
 
-        // Force set PIN if not set
         if (!prefs.hasPin()) {
             startActivity(Intent(this, PinActivity::class.java).apply {
                 putExtra("mode", "set")
@@ -61,9 +58,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupRecyclerView() {
-        adapter = AppAdapter(emptyList()) { app ->
-            toggleHide(app)
-        }
+        adapter = AppAdapter(emptyList())
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.adapter = adapter
     }
@@ -71,7 +66,6 @@ class MainActivity : AppCompatActivity() {
     private fun loadApps() {
         val pm = packageManager
         val packages = pm.getInstalledApplications(PackageManager.GET_META_DATA)
-        val hidden = prefs.getHiddenPackages()
 
         allApps = packages
             .filter { it.flags and ApplicationInfo.FLAG_SYSTEM == 0 }
@@ -81,12 +75,12 @@ class MainActivity : AppCompatActivity() {
                     packageName = it.packageName,
                     appName = it.loadLabel(pm).toString(),
                     icon = it.loadIcon(pm),
-                    isHidden = hidden.contains(it.packageName)
+                    isHidden = false
                 )
             }
             .sortedBy { it.appName.lowercase() }
 
-        adapter.updateList(allApps)
+        filterApps(binding.searchEditText.text?.toString().orEmpty())
     }
 
     private fun filterApps(query: String) {
@@ -95,38 +89,9 @@ class MainActivity : AppCompatActivity() {
         } else {
             allApps.filter {
                 it.appName.contains(query, ignoreCase = true) ||
-                        it.packageName.contains(query, ignoreCase = true)
+                    it.packageName.contains(query, ignoreCase = true)
             }
         }
         adapter.updateList(filtered)
-    }
-
-    private fun toggleHide(app: AppInfo) {
-        if (app.isHidden) {
-            MaterialAlertDialogBuilder(this)
-                .setTitle("Remove saved entry?")
-                .setMessage(
-                    "CalcVault only saved this app in its own list; it did not remove the " +
-                            "app from your phone's launcher. Remove this saved entry?"
-                )
-                .setPositiveButton("Remove") { _, _ ->
-                    prefs.removeHiddenPackage(app.packageName)
-                    Toast.makeText(this, "Removed from CalcVault list", Toast.LENGTH_SHORT).show()
-                    loadApps()
-                }
-                .setNegativeButton("Cancel", null)
-                .show()
-            return
-        }
-
-        MaterialAlertDialogBuilder(this)
-            .setTitle("App hiding is not supported")
-            .setMessage(
-                "Android does not allow an ordinary third-party app to disable another " +
-                        "app's launcher activity. No change has been made. CalcVault cannot " +
-                        "remove this icon while you keep your current launcher."
-            )
-            .setPositiveButton("OK", null)
-            .show()
     }
 }
