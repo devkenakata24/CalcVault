@@ -8,7 +8,7 @@
     <string name="app_hiding_status">Vault capabilities</string>
     <string name="feature_unavailable">Unavailable</string>
     <string name="app_hiding_unavailable_description">%1$s: app hiding is not available</string>
-    <string name="hidden_apps_unavailable_message">This Vault Launcher lists apps installed in Android and opens their normal installed versions. It does not create a clone, separate app data, or hide apps from Android's launcher. No installed app is changed or removed.\n\nA true separate app instance requires a supported Android-managed profile or another officially supported solution; that capability is not enabled in this build.</string>
+    <string name="hidden_apps_unavailable_message">Vault Launcher lists apps installed in Android and opens their normal installed versions. It does not create clones, separate app data, or hide apps from Android's launcher. No installed app is changed or removed. A separate app instance requires an Android-managed profile or another officially supported solution, which is not enabled in this build.</string>
     <string name="set_pin">Set PIN</string>
     <string name="enter_pin">Enter PIN</string>
     <string name="confirm_pin">Confirm PIN</string>
