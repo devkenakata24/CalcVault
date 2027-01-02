@@ -9,11 +9,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 
 /**
- * Shows installed apps for discovery only. This adapter deliberately exposes no
- * Hide/Unhide action because CalcVault does not currently create isolated copies.
+ * Vault Launcher catalog. It launches the app installed in Android's normal
+ * user profile; it does not clone, hide, or isolate that app.
  */
 class AppAdapter(
-    private var apps: List<AppInfo>
+    private var apps: List<AppInfo>,
+    private val onOpenApp: (AppInfo) -> Unit
 ) : RecyclerView.Adapter<AppAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -32,11 +33,12 @@ class AppAdapter(
         val app = apps[position]
         holder.icon.setImageDrawable(app.icon)
         holder.name.text = app.appName
-        holder.btn.text = holder.itemView.context.getString(R.string.feature_unavailable)
-        holder.btn.isEnabled = false
-        holder.btn.setOnClickListener(null)
+        holder.btn.text = holder.itemView.context.getString(R.string.open_app)
+        holder.btn.isEnabled = true
         holder.btn.contentDescription =
-            holder.itemView.context.getString(R.string.app_hiding_unavailable_description, app.appName)
+            holder.itemView.context.getString(R.string.open_app_description, app.appName)
+        holder.btn.setOnClickListener { onOpenApp(app) }
+        holder.itemView.setOnClickListener { onOpenApp(app) }
     }
 
     override fun getItemCount(): Int = apps.size
