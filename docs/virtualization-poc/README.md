@@ -36,6 +36,10 @@ Not authorized or scheduled. Do not perform this as part of the current PoC. Any
 - Android 13 compatibility is repeatable on a clean test environment.
 - Limitations and distribution/policy risks are documented.
 
+## Phone-only Android 13 validation
+
+A handset-only procedure is documented in [PHONE-ONLY-TEST-PLAN.md](PHONE-ONLY-TEST-PLAN.md). It starts with a non-invasive Work Profile availability check and does not authorize app removal or unofficial profile provisioning.
+
 ## Current result
 
 - Source/license review: complete; see [FRAMEWORK-FEASIBILITY.md](FRAMEWORK-FEASIBILITY.md).
