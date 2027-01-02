@@ -5,6 +5,10 @@
     <string name="hide">Hide</string>
     <string name="unhide">Unhide</string>
     <string name="hidden_apps">Hidden Apps</string>
+    <string name="app_hiding_status">App hiding status</string>
+    <string name="feature_unavailable">Unavailable</string>
+    <string name="app_hiding_unavailable_description">%1$s: app hiding is not available</string>
+    <string name="hidden_apps_unavailable_message">True app hiding is not available in this build. The app list only shows apps installed in Android; CalcVault does not create a private copy or remove an app from your launcher. No app has been changed.\n\nDual Apps also requires a supported, OS-managed separate profile. That capability has not been provisioned or verified on this device.</string>
     <string name="set_pin">Set PIN</string>
     <string name="enter_pin">Enter PIN</string>
     <string name="confirm_pin">Confirm PIN</string>
