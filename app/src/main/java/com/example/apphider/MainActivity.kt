@@ -1,11 +1,13 @@
 package com.example.apphider
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.apphider.databinding.ActivityMainBinding
@@ -13,7 +15,6 @@ import com.example.apphider.databinding.ActivityMainBinding
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
-    private lateinit var prefs: PrefsHelper
     private lateinit var adapter: AppAdapter
     private var allApps: List<AppInfo> = emptyList()
 
@@ -22,14 +23,7 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        prefs = PrefsHelper(this)
-
-        if (!prefs.hasPin()) {
-            startActivity(Intent(this, PinActivity::class.java).apply {
-                putExtra("mode", "set")
-            })
-        }
-
+        binding.toolbar.title = getString(R.string.vault_launcher_title)
         setupRecyclerView()
         loadApps()
 
@@ -54,15 +48,16 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        loadApps()
+        if (::adapter.isInitialized) loadApps()
     }
 
     private fun setupRecyclerView() {
-        adapter = AppAdapter(emptyList())
+        adapter = AppAdapter(emptyList(), ::openInstalledApp)
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.adapter = adapter
     }
 
+    @Suppress("DEPRECATION")
     private fun loadApps() {
         val pm = packageManager
         val packages = pm.getInstalledApplications(PackageManager.GET_META_DATA)
@@ -70,17 +65,35 @@ class MainActivity : AppCompatActivity() {
         allApps = packages
             .filter { it.flags and ApplicationInfo.FLAG_SYSTEM == 0 }
             .filter { it.packageName != packageName }
-            .map {
-                AppInfo(
-                    packageName = it.packageName,
-                    appName = it.loadLabel(pm).toString(),
-                    icon = it.loadIcon(pm),
+            .mapNotNull { info ->
+                val launchIntent = pm.getLaunchIntentForPackage(info.packageName)
+                if (launchIntent == null) null else AppInfo(
+                    packageName = info.packageName,
+                    appName = info.loadLabel(pm).toString(),
+                    icon = info.loadIcon(pm),
                     isHidden = false
                 )
             }
             .sortedBy { it.appName.lowercase() }
 
         filterApps(binding.searchEditText.text?.toString().orEmpty())
+    }
+
+    private fun openInstalledApp(app: AppInfo) {
+        val launchIntent = packageManager.getLaunchIntentForPackage(app.packageName)
+        if (launchIntent == null) {
+            Toast.makeText(this, R.string.app_not_available, Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            startActivity(launchIntent)
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.app_not_available, Toast.LENGTH_SHORT).show()
+        } catch (_: SecurityException) {
+            Toast.makeText(this, R.string.app_not_available, Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun filterApps(query: String) {
