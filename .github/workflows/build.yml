@@ -2,7 +2,7 @@ name: Build APK
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, poc/android-virtual-container]
   pull_request:
     branches: [main]
   workflow_dispatch:
